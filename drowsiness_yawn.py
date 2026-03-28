@@ -10,7 +10,7 @@ import imutils
 import time
 import dlib
 import cv2
-import playsound
+import playsound3 as playsound
 import os
 
 
@@ -68,7 +68,7 @@ def lip_distance(shape):
 ap = argparse.ArgumentParser()
 ap.add_argument("-w", "--webcam", type=int, default=0,
                 help="index of webcam on system")
-ap.add_argument("-a", "--alarm", type=str, default="D:\Files\last desktop\Drowsiness-Detection-System\Alert.WAV", help="path alarm .WAV file")
+ap.add_argument("-a", "--alarm", type=str, default="Alert.wav", help="path alarm .WAV file")
 args = vars(ap.parse_args())
 
 EYE_AR_THRESH = 0.3
@@ -132,7 +132,7 @@ while True:
                     if args["alarm"] != "":
                         t = Thread(target=sound_alarm,
                                    args=(args["alarm"],))
-                    t.deamon = True
+                    t.daemon = True
                     t.start()
 
                 cv2.putText(frame, "DROWSINESS ALERT!", (10, 30),
@@ -150,7 +150,7 @@ while True:
                     if args["alarm"] != "":
                         t = Thread(target=sound_alarm,
                                    args=(args["alarm"],))
-                    t.deamon = True
+                    t.daemon = True
                     t.start()
         else:
             alarm_status2 = False
